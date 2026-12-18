@@ -1,0 +1,160 @@
+#include <iostream>
+#include <string>
+#include <ctime>
+using namespace std;
+
+int main() {
+
+    const int TIME_LIMIT = 3600;
+    const int TOTAL_COMPUTERS = 10;
+
+    // Computer records
+    int computerNumber[TOTAL_COMPUTERS];
+    string studentName[TOTAL_COMPUTERS];
+    string studentID[TOTAL_COMPUTERS];
+    bool occupied[TOTAL_COMPUTERS] = {};
+
+    time_t startTime[TOTAL_COMPUTERS] = {};
+
+    int choice, unit;
+
+    // Initialize computer numbers
+    for (int i = 0; i < TOTAL_COMPUTERS; i++) {
+        computerNumber[i] = i + 1;
+    }
+
+    do {
+
+        cout << "   SCHOOL LIBRARY COMPUTER SYSTEM" << endl;
+        cout << "[1] Occupy a Computer" << endl;
+        cout << "[2] View Computer Records" << endl;
+        cout << "[3] Release a Computer" << endl;
+        cout << "[4] Exit System" << endl;
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+            // OCCUPY COMPUTER
+            case 1:
+
+                cout << "\nEnter computer number (1-10): ";
+                cin >> unit;
+
+                if (unit < 1 || unit > 10) {
+                    cout << "Invalid computer number!" << endl;
+                    break;
+                }
+
+                if (occupied[unit - 1] == true) {
+                    cout << "\nComputer " << unit
+                         << " is already OCCUPIED!" << endl;
+                    cout << "Please select another computer." << endl;
+                    break;
+                }
+
+                cin.ignore();
+
+                cout << "Enter student name: ";
+                getline(cin, studentName[unit - 1]);
+
+                cout << "Enter student ID: ";
+                getline(cin, studentID[unit - 1]);
+
+                // Automatically start 1-hour timer
+                startTime[unit - 1] = time(0);
+
+                occupied[unit - 1] = true;
+
+                cout << "\nComputer " << unit
+                     << " successfully occupied!" << endl;
+
+                cout << "Status: OCCUPIED" << endl;
+                cout << "Time Limit: 60 minutes" << endl;
+
+                break;
+
+
+            // VIEW COMPUTER RECORDS
+            case 2:
+
+                cout << "\nCOMPUTER RECORDS " << endl;
+
+                for (int i = 0; i < TOTAL_COMPUTERS; i++) {
+
+                    // Automatically check expired sessions
+                    if (occupied[i] == true) {
+
+                        if (difftime(time(0), startTime[i]) >= TIME_LIMIT) {
+
+                            occupied[i] = false;
+                            studentName[i] = "";
+                            studentID[i] = "";
+
+                        }
+                    }
+
+                    cout << "\nComputer Unit: "
+                         << computerNumber[i] << endl;
+
+                    if (occupied[i] == true) {
+
+                        cout << "Status: OCCUPIED" << endl;
+
+                    } else {
+
+                        cout << "Status: AVAILABLE" << endl;
+                    }
+                }
+
+                cout << "\n====================================" << endl;
+
+                break;
+
+
+            // RELEASE COMPUTER
+            case 3:
+
+                cout << "\nEnter computer number to release: ";
+                cin >> unit;
+
+                if (unit < 1 || unit > 10) {
+
+                    cout << "Invalid computer number!" << endl;
+
+                } else if (occupied[unit - 1] == false) {
+
+                    cout << "Computer is already AVAILABLE!" << endl;
+
+                } else {
+
+                    occupied[unit - 1] = false;
+                    studentName[unit - 1] = "";
+                    studentID[unit - 1] = "";
+
+                    cout << "\nComputer " << unit
+                         << " has been released!" << endl;
+
+                    cout << "Status: AVAILABLE" << endl;
+                }
+
+                break;
+
+
+            // EXIT SYSTEM
+            case 4:
+
+                cout << "\nThank you for using the system!" << endl;
+                break;
+
+
+            default:
+
+                cout << "\nInvalid choice! Please try again." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}

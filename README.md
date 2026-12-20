@@ -38,7 +38,7 @@ The system is designed to manage the use of ten computer units in the school lib
 ## Project Files
 
 - [Source Code](https://github.com/bluelabel30/School-Library-Computer-System/blob/main/C%2B%2B%20LIBRARY%20CODE)
-- Project Documentation
+- [Project Documentation](https://github.com/bluelabel30/School-Library-Computer-System/blob/5a5ef64d84a2752b9c978c2117bcd997aae1c205/FINAL-PROJECT-102_-BSIT1A%20(2)%20(1).docx)
 
 ## Academic Information
 
